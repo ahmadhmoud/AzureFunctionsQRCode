@@ -7,7 +7,6 @@ using QRCoder;
 using System.Net;
 using IronBarCode;
 
-
 namespace QRCodeGeneration
 {
     public class QRGenerator
