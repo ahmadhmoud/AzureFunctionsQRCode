@@ -53,6 +53,21 @@ namespace QRCodeGeneration
             }
             else
             {
+                // If the file was not found in blob storage, generate a new on using QRCoder and save to to Azure Storage
+                
+                // Uncomment this code and comment the IronBarcode code below to use QRCoder
+                //using (QRCodeGenerator qrGenerator = new QRCodeGenerator())
+                //using (QRCodeData qrCodeData = qrGenerator.CreateQrCode(text, QRCodeGenerator.ECCLevel.Q))
+                //using (PngByteQRCode qrCode = new PngByteQRCode(qrCodeData))
+                //{
+                //    qrCodeImage = qrCode.GetGraphic(20);
+
+                //    using (var ms = new MemoryStream(qrCodeImage, false))
+                //    {
+                //        await outputQRCode.UploadAsync(ms);
+                //    }
+                //}
+                
                 // Using IronBarcode library to generate QR code
                 var qrCode = BarcodeWriter.CreateBarcode(text, BarcodeEncoding.QRCode);
                 qrCode.SetMargins(10);
